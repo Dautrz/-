@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIcoffe — кофейня</title>
+<meta name="claude:search" content="Минималистичный одностраничный сайт кофейни PIcoffe. Можно выбрать напиток в меню и увидеть, как меняется чашка сверху. Светлый нейтральный фон, один синий акцент, крупная типографика. Похож на сайт небольшой специализированной кофейни.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{
+  --bg:#F4F4F1; --ink:#2A211C; --muted:#756C65; --line:#DAD8D1; --accent:#2B4EFF;
+  --cup:#FFFFFF; --saucer:#E6E5E0;
+  --coffee:#4A2C1D; --milk:#D9B38C; --foam:#F1E3CF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1613; --ink:#F0EBE5; --muted:#A39A92; --line:#3A322C; --accent:#7F97FF;
+    --cup:#2C2520; --saucer:#241E1A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1613; --ink:#F0EBE5; --muted:#A39A92; --line:#3A322C; --accent:#7F97FF;
+  --cup:#2C2520; --saucer:#241E1A; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:24px;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 0 96px}
+h1{font-size:clamp(44px,7.4vw,92px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
+.lead{max-width:30em;color:var(--muted);margin:0 0 32px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600}
+:root[data-theme="dark"] .btn{color:#10131f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#10131f}}
+
+.cupbox{position:relative;aspect-ratio:1;width:100%;max-width:440px;justify-self:center}
+.cupbox svg{width:100%;height:100%;display:block}
+.cupbox circle{transition:r .7s cubic-bezier(.3,.8,.2,1),fill .7s}
+.cupname{position:absolute;left:0;right:0;bottom:-8px;text-align:center;font-size:14px;color:var(--muted)}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 40px;max-width:32em}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{border-bottom:1px solid var(--line)}
+.item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 24px;width:100%;padding:20px 0;cursor:pointer}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.item .n{font-size:22px;font-weight:600;letter-spacing:-.01em;transition:color .2s}
+.item .p{font-size:22px;font-variant-numeric:tabular-nums}
+.item .d{grid-column:1;color:var(--muted);font-size:15px}
+.item:hover .n,.item[aria-pressed="true"] .n{color:var(--accent)}
+
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.info h3{margin:0 0 8px;font-size:17px}
+.info p{margin:0;color:var(--muted)}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:24px 0 72px;gap:32px}
+  .info{grid-template-columns:1fr;gap:28px}
+  nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.cupbox circle{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">PIcoffe</a>
+    <nav aria-label="Разделы"><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#visit">Как найти</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Кофе, в котором всё сходится.</h1>
+        <p class="lead">Небольшая кофейня с короткой картой. Обжариваем зерно в небольших партиях и готовим каждый напиток по рецепту, который проверили на вкус.</p>
+        <a class="btn" href="#menu">Выбрать напиток</a>
+      </div>
+      <div class="cupbox">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Чашка сверху: слои напитка меняются при выборе в меню">
+          <circle cx="100" cy="100" r="96" fill="var(--saucer)"/>
+          <circle cx="100" cy="100" r="76" fill="var(--cup)"/>
+          <circle id="c1" cx="100" cy="100" style="r:62px" fill="var(--coffee)"/>
+          <circle id="c2" cx="100" cy="100" style="r:0px" fill="var(--milk)"/>
+          <circle id="c3" cx="100" cy="100" style="r:0px" fill="var(--foam)"/>
+          <circle cx="178" cy="100" r="9" fill="none" stroke="var(--cup)" stroke-width="5"/>
+        </svg>
+        <div class="cupname" id="cupname" aria-live="polite">Эспрессо</div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <h2>Меню</h2>
+      <p class="sub">Нажмите на напиток, чтобы увидеть, из чего он состоит.</p>
+      <ul class="menu" id="menuList"></ul>
+    </section>
+
+    <section id="about">
+      <h2>Мало позиций, высокое качество</h2>
+      <p class="sub">Мы держим короткое меню и каждый день проверяем вкус. Зерно берём у небольших обжарщиков, молоко у местной фермы, а выпечку пекут рядом.</p>
+    </section>
+
+    <section id="visit">
+      <h2>Как найти</h2>
+      <p class="sub">Адрес и часы указаны для примера, замените их на свои.</p>
+      <div class="info">
+        <div><h3>Адрес</h3><p>ул. Примерная, 3.<br>Вход со двора.</p></div>
+        <div><h3>Часы работы</h3><p>Пн–Пт 8:00–20:00<br>Сб–Вс 9:00–18:00</p></div>
+        <div><h3>Связь</h3><p>hello@picoffe.example<br>@picoffe</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© PIcoffe</span><span>Кофе не обязан быть сложным.</span></footer>
+</div>
+
+<script>
+const drinks=[
+ {n:"Эспрессо",p:120,d:"Двойной шот, плотная крема.",c:62,m:0,f:0},
+ {n:"Американо",p:130,d:"Эспрессо и горячая вода, мягкий вкус.",c:62,m:0,f:0,lite:1},
+ {n:"Фильтр",p:140,d:"Чистый, прозрачный, меняется каждую неделю.",c:62,m:0,f:0,lite:2},
+ {n:"Флэт уайт",p:180,d:"Двойной эспрессо и бархатное молоко.",c:62,m:48,f:0},
+ {n:"Капучино",p:170,d:"Эспрессо, молоко и густая пенка.",c:62,m:50,f:34},
+ {n:"Латте",p:190,d:"Больше молока, мягче и нежнее.",c:62,m:58,f:26}
+];
+const list=document.getElementById("menuList"),
+      c1=document.getElementById("c1"),c2=document.getElementById("c2"),c3=document.getElementById("c3"),
+      nm=document.getElementById("cupname");
+function show(i){
+  const x=drinks[i];
+  c1.style.r=x.c+"px";c2.style.r=x.m+"px";c3.style.r=x.f+"px";
+  c1.style.fill=x.lite===1?"color-mix(in srgb, var(--coffee) 70%, #b98a5e)":x.lite===2?"color-mix(in srgb, var(--coffee) 55%, #b98a5e)":"var(--coffee)";
+  nm.textContent=x.n;
+  list.querySelectorAll(".item").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+}
+drinks.forEach((x,i)=>{
+  const li=document.createElement("li");
+  li.innerHTML='<button type="button" class="item" aria-pressed="'+(i===0)+'"><span class="n">'+x.n+'</span><span class="p">'+x.p+' сом</span><span class="d">'+x.d+'</span></button>';
+  li.firstChild.addEventListener("click",()=>show(i));
+  list.appendChild(li);
+});
+show(0);
+</script>
+</body>
+</html>
